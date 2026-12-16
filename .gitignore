@@ -1,0 +1,14 @@
+# Environment and demo secrets
+.env*
+!.env.example
+.demo-credentials*
+
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+
+# OS
+.DS_Store
