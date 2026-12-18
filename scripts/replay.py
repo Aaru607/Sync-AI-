@@ -111,14 +111,20 @@ def _print_table(rows: list[dict[str, object]]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Replay fixtures/events.jsonl against POST /events.")
-    parser.add_argument("--url", default="http://127.0.0.1:8000", help="Service base URL.")
+    parser.add_argument(
+        "--base-url",
+        "--url",
+        dest="base_url",
+        default="http://127.0.0.1:8000",
+        help="Service base URL.",
+    )
     parser.add_argument("--fixtures", type=Path, default=DEFAULT_FIXTURES)
     parser.add_argument("--credentials", type=Path, default=DEFAULT_CREDENTIALS)
     parser.add_argument("--expect", choices=("fresh", "second"), required=True)
     args = parser.parse_args(argv)
 
     rows, mismatches = replay_events(
-        base_url=args.url,
+        base_url=args.base_url,
         fixtures_path=args.fixtures,
         credentials_path=args.credentials,
         expect=args.expect,

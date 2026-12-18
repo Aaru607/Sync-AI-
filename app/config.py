@@ -5,7 +5,6 @@ import os
 @dataclass(frozen=True)
 class Settings:
     database_url: str = field(repr=False)
-    migration_database_url: str = field(repr=False)
 
 
 def _require_env(name: str) -> str:
@@ -18,5 +17,4 @@ def _require_env(name: str) -> str:
 def load_settings() -> Settings:
     return Settings(
         database_url=_require_env("DATABASE_URL"),
-        migration_database_url=_require_env("MIGRATION_DATABASE_URL"),
     )

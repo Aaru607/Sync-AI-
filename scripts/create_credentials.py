@@ -39,6 +39,7 @@ def _sha256_hex(token: str) -> str:
 
 
 def _write_credentials_file(path: Path, tokens_by_label: dict[str, str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(tokens_by_label, indent=2, sort_keys=True) + "\n"
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
