@@ -13,7 +13,7 @@ test:
 	@set -a; [ -f .env ] && . ./.env; set +a; uv run pytest
 
 replay:
-	@echo "not implemented yet"
+	@uv run python scripts/replay.py --expect $${EXPECT:-fresh}
 
 run:
 	@set -a; [ -f .env ] && . ./.env; set +a; uv run uvicorn app.main:app --host 127.0.0.1 --port $${PORT:-8000}
