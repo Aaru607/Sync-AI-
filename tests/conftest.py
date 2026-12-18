@@ -80,8 +80,7 @@ def test_env(test_db_url: str) -> Iterator[str]:
         mp.undo()
 
 
-@pytest.fixture()
-def db_tokens(test_db_url: str, test_env: str) -> dict[str, str]:
+def reset_and_seed_test_db(test_db_url: str) -> dict[str, str]:
     with psycopg.connect(test_db_url, autocommit=False, connect_timeout=10) as conn:
         with conn.transaction():
             rows = conn.execute(
@@ -99,6 +98,11 @@ def db_tokens(test_db_url: str, test_env: str) -> dict[str, str]:
                 )
             tokens = seed_test_credentials(conn)
     return tokens
+
+
+@pytest.fixture()
+def db_tokens(test_db_url: str, test_env: str) -> dict[str, str]:
+    return reset_and_seed_test_db(test_db_url)
 
 
 @pytest.fixture(scope="session")

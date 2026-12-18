@@ -6,13 +6,16 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.answers import router as answers_router
 from app.config import load_settings
 from app.db import create_pool
 from app.events import EventValidationError, router as events_router
+from app.logging import configure_logging
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    configure_logging()
     settings = load_settings()
     pool = create_pool(settings.database_url)
     pool.open()
@@ -69,3 +72,4 @@ def healthz() -> dict[str, str]:
 
 
 app.include_router(events_router)
+app.include_router(answers_router)

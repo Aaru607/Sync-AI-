@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+import logging
+import time
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -21,6 +23,7 @@ from pydantic import (
 )
 
 from app.auth import AuthContext, require_roles
+from app.logging import log_event
 
 MAX_EVENT_BODY_BYTES = 64 * 1024
 MAX_BIGINT = (1 << 63) - 1
@@ -383,6 +386,7 @@ def post_events(
     auth: AuthContext = Depends(require_roles("feed")),
     raw_body: bytes = Depends(read_bounded_body),
 ) -> JSONResponse:
+    started = time.perf_counter()
     _, company_id, _ = auth
     raw_data = parse_event_json(raw_body)
     event = validate_event_payload(raw_data)
@@ -399,6 +403,18 @@ def post_events(
             biz_hash,
         )
     except (psycopg.Error, PoolTimeout, PoolClosed):
+        latency_ms = (time.perf_counter() - started) * 1000.0
+        log_event(
+            "events_db_error",
+            level=logging.ERROR,
+            request_id=request_id,
+            company_id=company_id,
+            event_id=event.event_id,
+            document_id=event.document_id,
+            status="service_unavailable",
+            http_status=503,
+            latency_ms=latency_ms,
+        )
         return JSONResponse(
             status_code=503,
             content={
@@ -409,4 +425,15 @@ def post_events(
             headers={"Retry-After": "1"},
         )
 
+    latency_ms = (time.perf_counter() - started) * 1000.0
+    log_event(
+        "events_processed",
+        request_id=request_id,
+        company_id=company_id,
+        event_id=event.event_id,
+        document_id=event.document_id,
+        status=str(outcome.body.get("status", "")),
+        http_status=outcome.http_status,
+        latency_ms=latency_ms,
+    )
     return JSONResponse(status_code=outcome.http_status, content=outcome.body)

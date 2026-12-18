@@ -1,0 +1,94 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /Users/mac/Sync AI Assignment/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/mac/Sync AI Assignment
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/test_concurrency.py::test_concurrent_identical_event_id_20_requests ERROR
+tests/test_concurrency.py::test_concurrent_shuffled_revisions_1_to_30 ERROR
+tests/test_concurrency.py::test_concurrent_duplicate_revision_10_requests ERROR
+tests/test_concurrency.py::test_concurrent_conflicting_revision_2_requests ERROR
+
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_concurrent_identical_event_id_20_requests _______
+
+    @pytest.fixture(scope="session")
+    def test_db_url() -> str:
+>       test_url, admin_url, db_name = _require_safe_test_url()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_safe_test_url() -> tuple[str, str, str]:
+        test_url = os.environ.get("TEST_DATABASE_URL")
+        if test_url is None or not test_url.strip():
+>           raise RuntimeError("Missing required environment variable: TEST_DATABASE_URL")
+E           RuntimeError: Missing required environment variable: TEST_DATABASE_URL
+
+tests/conftest.py:21: RuntimeError
+_________ ERROR at setup of test_concurrent_shuffled_revisions_1_to_30 _________
+
+    @pytest.fixture(scope="session")
+    def test_db_url() -> str:
+>       test_url, admin_url, db_name = _require_safe_test_url()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_safe_test_url() -> tuple[str, str, str]:
+        test_url = os.environ.get("TEST_DATABASE_URL")
+        if test_url is None or not test_url.strip():
+>           raise RuntimeError("Missing required environment variable: TEST_DATABASE_URL")
+E           RuntimeError: Missing required environment variable: TEST_DATABASE_URL
+
+tests/conftest.py:21: RuntimeError
+_______ ERROR at setup of test_concurrent_duplicate_revision_10_requests _______
+
+    @pytest.fixture(scope="session")
+    def test_db_url() -> str:
+>       test_url, admin_url, db_name = _require_safe_test_url()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_safe_test_url() -> tuple[str, str, str]:
+        test_url = os.environ.get("TEST_DATABASE_URL")
+        if test_url is None or not test_url.strip():
+>           raise RuntimeError("Missing required environment variable: TEST_DATABASE_URL")
+E           RuntimeError: Missing required environment variable: TEST_DATABASE_URL
+
+tests/conftest.py:21: RuntimeError
+______ ERROR at setup of test_concurrent_conflicting_revision_2_requests _______
+
+    @pytest.fixture(scope="session")
+    def test_db_url() -> str:
+>       test_url, admin_url, db_name = _require_safe_test_url()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_safe_test_url() -> tuple[str, str, str]:
+        test_url = os.environ.get("TEST_DATABASE_URL")
+        if test_url is None or not test_url.strip():
+>           raise RuntimeError("Missing required environment variable: TEST_DATABASE_URL")
+E           RuntimeError: Missing required environment variable: TEST_DATABASE_URL
+
+tests/conftest.py:21: RuntimeError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/mac/Sync AI Assignment/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_concurrency.py::test_concurrent_identical_event_id_20_requests
+ERROR tests/test_concurrency.py::test_concurrent_shuffled_revisions_1_to_30
+ERROR tests/test_concurrency.py::test_concurrent_duplicate_revision_10_requests
+ERROR tests/test_concurrency.py::test_concurrent_conflicting_revision_2_requests
+========================= 1 warning, 4 errors in 0.03s =========================
