@@ -205,7 +205,7 @@ Legend: **Covered** | **Partially Covered (GAP)** | **Not Covered (GAP)**
 
 6. **Whitespace-only strings and NUL bytes (`\x00`).**
    - Checking only `min_length=1` allows `"   "` for `event_id`, `document_id`, or `supplier`.
-   - PostgreSQL `TEXT` columns reject strings containing `\x00` with a database error (`500`) unless rejected as `4xx` during Pydantic validation.
+   - PostgreSQL `TEXT` columns reject strings containing `\x00` with a database error (`500`) unless rejected a                     s `4xx` during Pydantic validation.
 7. **Explicit `null` fields on `withdraw` vs omitted fields.**
    - The brief states: *"Omit these three fields on `withdraw`."* A naive Pydantic model with `supplier: Optional[str] = None` accepts `{"operation":"withdraw","supplier":null}` and could canonicalize it identically to an omitted-field payload. Use discriminated unions (`UpsertEvent | WithdrawEvent`) with `extra="forbid"` so presence of `supplier`/`visibility`/`excerpt` (even as `null`) on `withdraw` is strictly rejected with `4xx`.
 8. **Trimming before canonicalization / `business_hash` would break retry & conflict semantics.**
